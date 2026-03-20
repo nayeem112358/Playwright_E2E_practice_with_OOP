@@ -3,7 +3,7 @@ import { User } from '../Pages/User';
 import { faker } from '@faker-js/faker';
 import { generateRandomNumber } from '../utils/utils';
 import { Transaction } from '../Pages/Transaction';
-
+import { UserModel } from '../Models/User.model.ts';
 let page: Page;
 
 test.beforeAll(async ({ browser }) => {
@@ -31,13 +31,15 @@ test("Check if admin is not allowed to update admin user profile",async()=>{
 })
 
 test("Check if admin can create new user",async()=>{
-    const name=faker.person.fullName();
-    const email=`nayeem${generateRandomNumber(1000, 9999)}@gmail.com`;
-    const password="1234";
-    const phoneNumber=`0171${generateRandomNumber(1000000, 9999999)}`;
-    const nid="123456789";
+    const userData: UserModel = {
+        name: faker.person.fullName(),
+        email: `nayeem${generateRandomNumber(1000, 9999)}@gmail.com`,
+        password: "1234",
+        phoneNumber: `0171${generateRandomNumber(1000000, 9999999)}`,
+        nid: "123456789"
+    }
     const user=new User(page);
-    await user.createUser(name, email, password, phoneNumber, nid);
+    await user.createUser(userData);
     const txtActual=await page.getByText("User created").textContent()
     expect(txtActual).toContain("User created")
 })
